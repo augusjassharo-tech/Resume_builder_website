@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - Fresher Resume Builder</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0e1a;
+            color: #e2e8f0;
+            min-height: 100vh;
+        }
+        .navbar {
+            background: rgba(15, 23, 42, 0.95);
+            padding: 18px 0;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            color: #fff;
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .nav-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            margin-left: 30px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #38bdf8;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+        .page-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .page-header h1 {
+            font-size: 2.8rem;
+            background: linear-gradient(90deg, #38bdf8, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+        }
+        .page-header p {
+            color: #94a3b8;
+            font-size: 1.2rem;
+        }
+        /* Main Service Card */
+        .service-card {
+            position: relative;
+            margin-bottom: 40px;
+            border-radius: 16px;
+            padding: 2px;
+            background: linear-gradient(90deg, #38bdf8, #ec4899, #38bdf8);
+            background-size: 200% 100%;
+            animation: borderSlide 3s linear infinite;
+        }
+        @keyframes borderSlide {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+        .service-content {
+            background: #0f172a;
+            padding: 40px;
+            border-radius: 14px;
+            display: grid;
+            grid-template-columns: 80px 1fr;
+            gap: 30px;
+            align-items: start;
+        }
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+        }
+        .service-info h2 {
+            color: #38bdf8;
+            margin-bottom: 12px;
+            font-size: 1.8rem;
+        }
+        .service-info p {
+            color: #cbd5e1;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+        }
+        .service-list {
+            list-style: none;
+            margin: 20px 0;
+        }
+        .service-list li {
+            color: #94a3b8;
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        .service-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #38bdf8;
+            font-weight: 700;
+        }
+        /* Service Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .mini-service {
+            position: relative;
+            border-radius: 16px;
+            padding: 2px;
+            background: linear-gradient(90deg, #38bdf8, #ec4899, #38bdf8);
+            background-size: 200% 100%;
+            animation: borderSlide 3s linear infinite;
+        }
+        .mini-content {
+            background: #0f172a;
+            padding: 30px;
+            border-radius: 14px;
+            height: 100%;
+            text-align: center;
+        }
+        .mini-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 20px;
+        }
+        .mini-content h3 {
+            color: #38bdf8;
+            margin-bottom: 12px;
+            font-size: 1.4rem;
+        }
+        .mini-content p {
+            color: #94a3b8;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        .btn-service {
+            display: inline-block;
+            background: linear-gradient(90deg, #38bdf8, #0ea5e9);
+            color: #0f172a;
+            padding: 10px 24px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+        .btn-service:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(56, 189, 248, 0.3);
+        }
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #64748b;
+            border-top: 1px solid rgba(148, 163, 184, 0.1);
+            margin-top: 60px;
+        }
+        @media (max-width: 768px) {
+            .nav-links a { margin-left: 15px; font-size: 0.9rem; }
+            .page-header h1 { font-size: 2rem; }
+            .service-content { grid-template-columns: 1fr; text-align: center; }
+            .service-icon { margin: 0 auto; }
+            .services-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="nav-container">
+            <a href="h.html" class="logo">📄 Fresher Resume Builder</a>
+            <div class="nav-links">
+                <a href="h.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="templates.html">Templates</a>
+                <a href="services.html" class="active">Services</a>
+                <a href="contact.html">Contact Us</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>Our Services</h1>
+            <p>Everything you need to kickstart your career as a fresher</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-content">
+                <div class="service-icon">📝</div>
+                <div class="service-info">
+                    <h2>Resume Builder</h2>
+                    <p>Create professional ATS-friendly resumes in minutes. Designed specifically for freshers with zero work experience.</p>
+                    <ul class="service-list">
+                        <li>6+ Professional templates for IT, Core, and MBA</li>
+                        <li>ATS-optimized formatting that passes filters</li>
+                        <li>Real-time preview as you type</li>
+                        <li>One-click PDF download with no watermarks</li>
+                        <li>Auto-save your progress</li>
+                    </ul>
+                    <a href="templates.html" class="btn-service">Build Resume Now →</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="services-grid">
+            <div class="mini-service">
+                <div class="mini-content">
+                    <div class="mini-icon">🎯</div>
+                    <h3>Template Library</h3>
+                    <p>Choose from curated templates for different branches. Modern, Classic, Creative, and Tech-focused designs.</p>
+                    <a href="templates.html" class="btn-service">View Templates</a>
+                </div>
+            </div>
+
+            <div class="mini-service">
+                <div class="mini-content">
+                    <div class="mini-icon">✨</div>
+                    <h3>ATS Scanner</h3>
+                    <p>Check if your resume is ATS-friendly. Get instant feedback on keywords, formatting, and readability.</p>
+                    <a href="#" class="btn-service">Coming Soon</a>
+                </div>
+            </div>
+
+            <div class="mini-service">
+                <div class="mini-content">
+                    <div class="mini-icon">💼</div>
+                    <h3>Cover Letter</h3>
+                    <p>Generate matching cover letters for your resume. Customize for specific companies and job roles.</p>
+                    <a href="#" class="btn-service">Coming Soon</a>
+                </div>
+            </div>
+
+            <div class="mini-service">
+                <div class="mini-content">
+                    <div class="mini-icon">📊</div>
+                    <h3>Skill Analyzer</h3>
+                    <p>Identify trending skills for your branch. See what recruiters look for in fresher profiles.</p>
+                    <a href="#" class="btn-service">Coming Soon</a>
+                </div>
+            </div>
+
+            <div class="mini-service">
+                <div class="mini-content">
+                    <div class="mini-icon">🎓</div>
+                    <h3>Interview Tips</h3>
+                    <p>Access fresher-specific interview guides. Common questions, HR rounds, and technical prep.</p>
+                    <a href="#" class="btn-service">Coming Soon</a>
+                </div>
+            </div>
+
+            <div class="mini-service">
+                <div class="mini-content">
+                    <div class="mini-icon">📱</div>
+                    <h3>Mobile Access</h3>
+                    <p>Build and edit resumes from your phone. Download PDFs on the go, anytime anywhere.</p>
+                    <a href="h.html" class="btn-service">Try Now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

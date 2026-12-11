@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Builder</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      padding: 20px;
+      color: #1f2937;
+    }
+   .container {
+      display: grid;
+      grid-template-columns: 450px 1fr;
+      gap: 24px;
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+   .editor,.preview {
+      background: white;
+      padding: 24px;
+      border-radius: 8px;
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+    }
+    h2 { margin-bottom: 20px; color: #111827; }
+   .section { margin-bottom: 32px; }
+   .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    h3 { font-size: 18px; }
+   .item-card {
+      border: 1px solid #e5e7eb;
+      padding: 16px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+      background: #fafafa;
+    }
+   .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+   .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+   .form-row {
+      margin-bottom: 12px;
+    }
+    label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin-bottom: 4px;
+      color: #374151;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 4px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #3b82f6;
+    }
+    textarea { resize: vertical; }
+   .btn {
+      background: #3b82f6;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+   .btn:hover { background: #2563eb; }
+   .btn-delete {
+      background: #ef4444;
+      font-size: 12px;
+      margin-top: 8px;
+    }
+   .btn-delete:hover { background: #dc2626; }
+
+   .template-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+   .template-card {
+      border: 2px solid #e5e7eb;
+      border-radius: 6px;
+      padding: 8px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s;
+    }
+   .template-card:hover { border-color: #3b82f6; transform: translateY(-2px); }
+   .template-card.active {
+      border-color: #3b82f6;
+      background: #eff6ff;
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+    }
+   .template-preview {
+      width: 100%;
+      height: 80px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+      border: 1px solid #e5e7eb;
+    }
+   .template-card span {
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+   .resume-page { color: #1f2937; min-height: 500px; }
+   .resume-header h1 { margin: 0 0 4px 0; font-size: 28px; }
+   .resume-header p { margin: 0; font-size: 12px; color: #6b7280; }
+   .resume-section { margin-bottom: 24px; }
+   .resume-section h2 {
+      font-size: 18px;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+    }
+   .exp-item { margin-bottom: 16px; }
+   .exp-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+   .exp-header h3 { margin: 0; font-size: 16px; }
+   .exp-sub {
+      margin: 4px 0;
+      font-size: 14px;
+      color: #4b5563;
+      font-style: italic;
+    }
+   .exp-desc {
+      margin: 6px 0 0 0;
+      font-size: 14px;
+      white-space: pre-line;
+    }
+   .badge {
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+   .badge.experience { background: #dbeafe; color: #1e40af; }
+   .badge.internship { background: #fef3c7; color: #92400e; }
+   .badge.fresher { background: #dcfce7; color: #166534; }
+
+   .template-classic.resume-header {
+      text-align: center;
+      border-bottom: 2px solid #1f2937;
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+    }
+   .template-classic.resume-section h2 {
+      border-bottom: 1px solid #d1d5db;
+    }
+
+   .template-modern.resume-header {
+      background: #1e40af;
+      color: white;
+      padding: 24px;
+      margin: -24px -24px 20px -24px;
+      text-align: left;
+    }
+   .template-modern.resume-header p { color: #dbeafe; }
+   .template-modern.resume-section h2 {
+      color: #1e40af;
+      border-bottom: 2px solid #1e40af;
+      text-transform: uppercase;
+      font-size: 14px;
+      letter-spacing: 1px;
+    }
+
+   .template-two-column {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 0;
+    }
+   .template-two-column.sidebar {
+      background: #1f2937;
+      color: white;
+      padding: 24px;
+      margin: -24px 0 -24px -24px;
+    }
+   .template-two-column.sidebar.resume-header {
+      text-align: left;
+      border-bottom: 1px solid #4b5563;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+   .template-two-column.sidebar.resume-header h1 {
+      font-size: 22px;
+      color: white;
+    }
+   .template-two-column.sidebar.resume-header p {
+      color: #d1d5db;
+      font-size: 11px;
+    }
+   .template-two-column.sidebar h2 {
+      font-size: 13px;
+      text-transform: uppercase;
+      border-bottom: 1px solid #4b5563;
+      color: #9ca3af;
+      letter-spacing: 1px;
+    }
+   .template-two-column.sidebar p {
+      color: #e5e7eb;
+      font-size: 13px;
+    }
+   .template-two-column.main-content {
+      padding: 24px 24px 24px 32px;
+    }
+   .template-two-column.main-content h2 {
+      border-bottom: 2px solid #1f2937;
+    }
+
+    @media (max-width: 1200px) {
+     .container { grid-template-columns: 1fr; }
+     .template-two-column { grid-template-columns: 1fr; }
+     .template-two-column.sidebar { margin: 0 0 20px 0; }
+    }
+    @media (max-width: 768px) {
+     .grid-2,.grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="editor">
+      <h2>Edit Resume</h2>
+      <div class="section">
+        <h3>Choose Template</h3>
+        <div class="template-grid">
+          <div class="template-card active" data-template="classic" onclick="selectTemplate('classic')">
+            <svg class="template-preview" viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg">
+              <rect width="120" height="80" fill="#fff"/>
+              <rect x="10" y="8" width="100" height="6" fill="#1f2937"/>
+              <rect x="35" y="18" width="50" height="2" fill="#6b7280"/>
+              <line x1="10" y1="26" x2="110" y2="26" stroke="#1f2937" stroke-width="1"/>
+              <rect x="10" y="32" width="40" height="3" fill="#374151"/>
+              <rect x="10" y="38" width="100" height="2" fill="#9ca3af"/>
+              <rect x="10" y="42" width="90" height="2" fill="#9ca3af"/>
+            </svg>
+            <span>Classic</span>
+          </div>
+          <div class="template-card" data-template="modern" onclick="selectTemplate('modern')">
+            <svg class="template-preview" viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg">
+              <rect width="120" height="80" fill="#fff"/>
+              <rect width="120" height="24" fill="#1e40af"/>
+              <rect x="10" y="8" width="60" height="6" fill="#fff"/>
+              <rect x="10" y="16" width="40" height="2" fill="#dbeafe"/>
+              <rect x="10" y="32" width="35" height="3" fill="#1e40af"/>
+              <rect x="10" y="38" width="100" height="2" fill="#9ca3af"/>
+              <rect x="10" y="42" width="90" height="2" fill="#9ca3af"/>
+            </svg>
+            <span>Modern</span>
+          </div>
+          <div class="template-card" data-template="two-column" onclick="selectTemplate('two-column')">
+            <svg class="template-preview" viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg">
+              <rect width="120" height="80" fill="#fff"/>
+              <rect width="45" height="80" fill="#1f2937"/>
+              <rect x="5" y="8" width="35" height="5" fill="#fff"/>
+              <rect x="5" y="16" width="30" height="2" fill="#9ca3af"/>
+              <rect x="5" y="26" width="25" height="2" fill="#9ca3af"/>
+              <rect x="5" y="30" width="35" height="1.5" fill="#6b7280"/>
+              <rect x="50" y="8" width="40" height="3" fill="#1f2937"/>
+              <rect x="50" y="14" width="65" height="2" fill="#9ca3af"/>
+              <rect x="50" y="18" width="60" height="2" fill="#9ca3af"/>
+            </svg>
+            <span>Two Column</span>
+          </div>
+        </div>
+      </div>
+      <div class="section">
+        <h3>Personal Details</h3>
+        <div class="grid-2">
+          <input id="name" placeholder="Full Name" oninput="updatePreview()">
+          <input id="email" placeholder="Email" oninput="updatePreview()">
+        </div>
+        <div class="grid-2">
+          <input id="phone" placeholder="Phone" oninput="updatePreview()">
+          <input id="linkedin" placeholder="LinkedIn URL" oninput="updatePreview()">
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-header">
+          <h3>Experience</h3>
+          <button class="btn" onclick="addExperience()">+ Add</button>
+        </div>
+        <div id="experience-list"></div>
+      </div>
+      <div class="section">
+        <div class="section-header">
+          <h3>Education</h3>
+          <button class="btn" onclick="addEducation()">+ Add</button>
+        </div>
+        <div id="education-list"></div>
+      </div>
+      <div class="section">
+        <h3>Skills</h3>
+        <textarea id="skills" placeholder="Java, React, Node.js..." rows="3" oninput="updatePreview()"></textarea>
+      </div>
+    </div>
+    <div class="preview">
+      <div id="resume-container" class="resume-page template-classic"></div>
+    </div>
+  </div>
+
+  <script>
+    let experiences = [];
+    let education = [];
+    let currentTemplate = 'classic';
+
+    function selectTemplate(template) {
+      currentTemplate = template;
+      document.querySelectorAll('.template-card').forEach(card => {
+        card.classList.toggle('active', card.dataset.template === template);
+      });
+      updatePreview();
+    }
+
+    function addExperience() {
+      const id = Date.now();
+      experiences.push({
+        id, company: '', role: '', startDate: '', endDate: '',
+        description: '', type: 'Experience'
+      });
+      renderExperiences();
+      updatePreview();
+    }
+
+    function deleteExperience(id) {
+      experiences = experiences.filter(exp => exp.id!== id);
+      renderExperiences();
+      updatePreview();
+    }
+
+    function updateExperience(id, field, value) {
+      const exp = experiences.find(e => e.id === id);
+      if (exp) {
+        exp[field] = value;
+        updatePreview();
+        if (field === 'type') renderExperiences();
+      }
+    }
+
+    function renderExperiences() {
+      const container = document.getElementById('experience-list');
+      container.innerHTML = experiences.map(exp => `
+        <div class="item-card">
+          <div class="grid-2">
+            <div>
+              <label>Type</label>
+              <select onchange="updateExperience(${exp.id}, 'type', this.value)">
+                <option value="Experience" ${exp.type==='Experience'?'selected':''}>Full-time Experience</option>
+                <option value="Internship" ${exp.type==='Internship'?'selected':''}>Internship</option>
+                <option value="Fresher" ${exp.type==='Fresher'?'selected':''}>Fresher / Training</option>
+              </select>
+            </div>
+            <div>
+              <label>Role / Position</label>
+              <input value="${exp.role}" placeholder="SDE Intern"
+                oninput="updateExperience(${exp.id}, 'role', this.value)">
+            </div>
+          </div>
+          ${exp.type!== 'Fresher'? `
+            <div class="form-row">
+              <label>Company</label>
+              <input value="${exp.company}" placeholder="Google"
+                oninput="updateExperience(${exp.id}, 'company', this.value)">
+            </div>
+            <div class="grid-2">
+              <div>
+                <label>Start Date</label>
+                <input type="month" value="${exp.startDate}"
+                  onchange="updateExperience(${exp.id}, 'startDate', this.value)">
+              </div>
+              <div>
+                <label>End Date</label>
+                <input type="month" value="${exp.endDate}"
+                  onchange="updateExperience(${exp.id}, 'endDate', this.value)">
+              </div>
+            </div>
+          ` : ''}
+          <div class="form-row">
+            <label>Description</label>
+            <textarea rows="3" placeholder="What did you do? Use bullet points..."
+              oninput="updateExperience(${exp.id}, 'description', this.value)">${exp.description}</textarea>
+          </div>
+          <button class="btn btn-delete" onclick="deleteExperience(${exp.id})">Delete</button>
+        </div>
+      `).join('');
+    }
+
+    function addEducation() {
+      const id = Date.now();
+      education.push({ id, school: '', degree: '', year: '' });
+      renderEducation();
+    }
+
+    function deleteEducation(id) {
+      education = education.filter(edu => edu.id!== id);
+      renderEducation();
+      updatePreview();
+    }
+
+    function updateEducation(id, field, value) {
+      const edu = education.find(e => e.id === id);
+      if (edu) {
+        edu[field] = value;
+        updatePreview();
+      }
+    }
+
+    function renderEducation() {
+      const container = document.getElementById('education-list');
+      container.innerHTML = education.map(edu => `
+        <div class="item-card">
+          <input placeholder="School/College" value="${edu.school}"
+            oninput="updateEducation(${edu.id}, 'school', this.value)">
+          <div class="grid-2" style="margin-top:12px">
+            <input placeholder="Degree" value="${edu.degree}"
+              oninput="updateEducation(${edu.id}, 'degree', this.value)">
+            <input placeholder="Year" value="${edu.year}"
+              oninput="updateEducation(${edu.id}, 'year', this.value)">
+          </div>
+          <button class="btn btn-delete" onclick="deleteEducation(${edu.id})">Delete</button>
+        </div>
+      `).join('');
+    }
+
+    function getData() {
+      return {
+        name: document.getElementById('name').value || 'Your Name',
+        email: document.getElementById('email').value,
+        phone: document.getElementById('phone').value,
+        linkedin: document.getElementById('linkedin').value,
+        skills: document.getElementById('skills').value,
+        experiences, education
+      };
+    }
+
+    function renderResumeHTML(data) {
+      const contact = [data.email, data.phone, data.linkedin].filter(Boolean).join(' | ');
+      const expHtml = data.experiences.length? `
+        <div class="resume-section">
+          <h2>Experience</h2>
+          ${data.experiences.map(exp => `
+            <div class="exp-item">
+              <div class="exp-header">
+                <h3>${exp.role || 'Role'}</h3>
+                <span class="badge ${exp.type.toLowerCase()}">${exp.type}</span>
+              </div>
+              ${exp.type!== 'Fresher'? `<p class="exp-sub">${exp.company} | ${exp.startDate} - ${exp.endDate || 'Present'}</p>` : ''}
+              <p class="exp-desc">${exp.description}</p>
+            </div>
+          `).join('')}
+        </div>
+      ` : '';
+      const eduHtml = data.education.length? `
+        <div class="resume-section">
+          <h2>Education</h2>
+          ${data.education.map(edu => `
+            <div class="exp-item">
+              <h3>${edu.degree || 'Degree'}</h3>
+              <p class="exp-sub">${edu.school} | ${edu.year}</p>
+            </div>
+          `).join('')}
+        </div>
+      ` : '';
+      const skillsHtml = data.skills? `
+        <div class="resume-section">
+          <h2>Skills</h2>
+          <p>${data.skills}</p>
+        </div>
+      ` : '';
+
+      if (currentTemplate === 'two-column') {
+        return `
+          <div class="sidebar">
+            <div class="resume-header">
+              <h1>${data.name}</h1>
+              <p>${contact}</p>
+            </div>
+            ${skillsHtml}
+          </div>
+          <div class="main-content">
+            ${expHtml}
+            ${eduHtml}
+          </div>
+        `;
+      } else {
+        return `
+          <div class="resume-header">
+            <h1>${data.name}</h1>
+            <p>${contact}</p>
+          </div>
+          ${expHtml}
+          ${eduHtml}
+          ${skillsHtml}
+        `;
+      }
+    }
+
+    function updatePreview() {
+      const container = document.getElementById('resume-container');
+      container.className = `resume-page template-${currentTemplate}`;
+      container.innerHTML = renderResumeHTML(getData());
+    }
+
+    addExperience();
+    updatePreview();
+  </script>
+</body>
+</html>
